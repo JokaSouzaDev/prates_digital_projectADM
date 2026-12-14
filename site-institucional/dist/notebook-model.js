@@ -17,12 +17,12 @@ export const material = {
 };
 
 const rows = [
-  ['esc', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', '⏻'],
+  ['esc', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', '◯'],
   ['~', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '−', '=', ['⌫', 2]],
   [['tab', 1.5], 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', '[', ']', ['|', 1.5]],
   [['caps', 1.75], 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Ç', '~', ['enter', 2.25]],
   [['shift', 2.25], 'Z', 'X', 'C', 'V', 'B', 'N', 'M', ',', '.', '/', ['shift', 2.75]],
-  ['ctrl', 'fn', 'alt', [' ', 6], 'alt', 'ctrl', '←', '↓', '↑', '→'],
+  ['fn', 'ctrl', '⌥', ['⌘', 1.25], [' ', 5.5], ['⌘', 1.25], '⌥', '←', '↓', '↑', '→'],
 ];
 export const labels = rows.flatMap((row) => row.map((key) => (Array.isArray(key) ? key[0] : key)));
 
@@ -109,9 +109,8 @@ export function buildNotebook() {
   body(0, -0.7, 0, 322.9, 0.72, 198.9, 9.5, 0.34, m.edge, 14);
   face(0, 0.045, 0, 321.6, 197.6, 9, m.alloy, null, false, 14);
   body(0, -0.82, 98.75, 75, 1.04, 2.4, 1, 0.43, m.rubber);
+  body(0, 0.09, -96, 265, 3.8, 7.5, 2.6, 1.65, m.bezel);
   for (const side of [-1, 1]) {
-    body(side * 112, 0.09, -96, 46, 3.1, 6, 2.2, 1.5, m.bezel);
-    body(side * 112, 0.1, -96, 42, 3.22, 6.2, 2.3, 1.55, m.edge);
     face(side * 147, 0.1, -29, 11.6, 105, 2, m.speaker);
     socket = side;
     for (const z of side < 0 ? [-72, -56, -37] : [-72, -46]) {
@@ -145,17 +144,16 @@ export function buildNotebook() {
       label++;
     }
   });
-  face(0, 0.11, 61, 129, 61.5, 4.5, m.edge);
-  face(0, 0.15, 61, 128.4, 60.9, 4.2, m.rubber);
-  face(0, 0.18, 61, 127.5, 60, 3.8, m.trackpad);
+  face(0, 0.11, 61, 142, 65.5, 4.5, m.edge);
+  face(0, 0.15, 61, 141.4, 64.9, 4.2, m.rubber);
+  face(0, 0.18, 61, 140.5, 64, 3.8, m.trackpad);
   lid = 1;
   body(0, -1.7, 97.7, 324, 5.42, 199.4, 10, 2.1, m.cap, 16);
-  face(0, 3.78, 97.7, 73, 15.5, 0.01, m.mark, [0, 0, 1, 1], false, 1);
+  face(0, 3.78, 97.7, 42, 42, 0.01, m.mark, [0, 0, 1, 1], false, 1);
   body(0, -2.15, 97.7, 322, 0.75, 197.5, 9.5, 0.33, m.rubber, 12);
   face(0, -2.19, 97.7, 320.5, 196.4, 9, m.bezel, null, true, 14);
-  face(0, -2.26, 100, 312, 175.5, 4.35, m.display, [0, 1, 1, -1], true, 12);
-  face(0, -2.28, 191.5, 4.9, 4.9, 2.45, m.port, null, true);
-  face(0, -2.32, 191.5, 2.8, 2.8, 1.4, m.lens, null, true);
-  face(-4.5, -2.29, 191.5, 1, 1, 0.5, m.rubber, null, true);
+  face(0, -2.26, 100, 312, 187.2, 5.4, m.display, [0, 1, 1, -1], true, 12);
+  face(0, -2.28, 190.5, 38, 9, 2.8, m.port, null, true);
+  face(0, -2.32, 190, 2.8, 2.8, 1.4, m.lens, null, true);
   return { vertices: new Float32Array(vertices), indices: new Uint32Array(indices) };
 }
