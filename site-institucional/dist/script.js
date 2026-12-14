@@ -79,3 +79,19 @@
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
 })();
+
+const openingArt = document.querySelector('.opening-art');
+if (openingArt && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let scheduled = false;
+  function updateArt() {
+    const offset = Math.min(scrollY / Math.max(1, innerHeight), 1) * 1.8;
+    openingArt.style.setProperty('--art-offset', offset + '%');
+    scheduled = false;
+  }
+  addEventListener('scroll', () => {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(updateArt);
+    }
+  }, { passive: true });
+}
