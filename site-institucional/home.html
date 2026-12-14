@@ -1,8 +1,11 @@
 <link rel="stylesheet" href="/notebook.css">
-<script defer src="/notebook.js"></script>
+<link rel="preload" as="image" href="/prates-hd.webp" media="(prefers-reduced-motion: no-preference)">
+<link rel="modulepreload" href="/notebook-renderer.js">
+<script type="module" src="/notebook.js"></script>
 <div class="nb-track"><div class="nb-sticky">
 <section class="nb-scene" hidden aria-label="Notebook 3D controlado pela rolagem">
   <div class="nb-caption"><span>PRATES <i>/</i> DIGITAL</span><a href="#inicio-estudio" class="nb-skip">Pular abertura ↘</a></div>
+  <canvas class="nb-model" hidden aria-hidden="true"></canvas>
   <div class="nb-viewport" aria-hidden="true"><div class="nb-camera"><div class="nb-orbit">
     <div class="nb-deck"><div class="nb-keys"></div><div class="nb-pad"></div></div>
     <div class="nb-base-under"></div><div class="nb-front-edge"></div>
