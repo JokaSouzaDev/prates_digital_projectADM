@@ -14,11 +14,17 @@
   }));
   const message = 'Olá, equipe Prates Digital! Gostaria de conversar sobre um projeto.';
   const wa = (text) => `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}`;
-  document.querySelectorAll('[data-contact="whatsapp"]').forEach(a => { a.href = wa(message); a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+  document.querySelectorAll('[data-contact="whatsapp"]').forEach(a => { if (!cfg.whatsapp) { a.href='/contato.html#quote-form'; a.textContent='Preparar orçamento'; return; } a.href = wa(message); a.target = '_blank'; a.rel = 'noopener noreferrer'; });
   document.querySelectorAll('[data-contact="email"]').forEach(a => a.href = `mailto:${cfg.email}?subject=${encodeURIComponent('Contato pelo site da Prates Digital')}`);
 
+  if (!cfg.email) document.querySelectorAll('[data-contact=email], #email-form').forEach(el => (el.closest('.contact-facts > div') || el).remove());
   const form = document.querySelector('#quote-form');
   if (form) {
+    if (!cfg.whatsapp) {
+      form.querySelector('[type=submit]').textContent = 'Preparar mensagem';
+      form.querySelector('.form-note').textContent = 'O WhatsApp comercial será adicionado em breve. Você pode preparar e copiar seu pedido agora.';
+      document.querySelector('.page-hero p').textContent = 'Conte o que precisa e prepare seu pedido de orçamento.';
+    }
     const params = new URLSearchParams(location.search);
     const service = params.get('servico'); const plan = params.get('plano');
     if (service) [...form.querySelectorAll('[name="servico"]')].find(x => x.value === service)?.click();
@@ -38,6 +44,16 @@
     };
     form.addEventListener('submit', e => {
       e.preventDefault(); const text = getInfo(); if (!text) return;
+      if (!cfg.whatsapp) {
+        let output = form.querySelector('#mensagem');
+        if (!output) {
+          output = document.createElement('textarea');
+          output.id = 'mensagem'; output.rows = 9; output.readOnly = true;
+          output.setAttribute('aria-label','Pedido pronto para copiar');
+          form.append(output);
+        }
+        output.value = text; output.focus(); output.select(); return;
+      }
       const link = document.createElement('a'); link.href = wa(text); link.target = '_blank'; link.rel = 'noopener noreferrer';
       document.body.append(link); link.click(); link.remove();
     });
@@ -52,6 +68,7 @@
   const update = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     if (progress) progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    document.documentElement.style.setProperty('--turn', (max > 0 ? scrollY / max * 170 : 0) + 'deg');
     ticking = false;
   };
   addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, {passive:true}); update();
